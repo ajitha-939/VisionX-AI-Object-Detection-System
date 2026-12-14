@@ -1,0 +1,8 @@
+ultralytics
+fastapi
+uvicorn
+python-multipart
+opencv-python
+pillow
+jinja2
+psutil

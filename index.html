@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Object Detection</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>AI Object Detection</h1>
+        <p>YOLO-World-S V2 | Local CPU</p>
+    </header>
+
+    <main>
+
+        <section class="panel">
+
+            <h2>Upload Image</h2>
+
+            <input type="file"
+                   id="imageInput"
+                   accept="image/jpeg,image/png,image/webp">
+
+            <img id="preview"
+                 alt="Original image"
+                 hidden>
+
+            <button id="detectBtn" disabled>
+                Detect Objects
+            </button>
+
+            <p id="status">
+                Select an image to begin.
+            </p>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Detection Results</h2>
+            <div id="fire-warning" hidden role="status">
+    <h3 id="fire-warning-title"></h3>
+    <p id="fire-warning-message"></p>
+    <p id="fire-notification-status"></p>
+</div>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <h2 id="totalObjects">--</h2>
+                    <p>Total Objects</p>
+                </div>
+
+                <div class="stat">
+                    <h2 id="inferenceTime">--</h2>
+                    <p>Inference Time</p>
+                </div>
+
+            </div>
+
+            <img id="resultImage"
+                 alt="Detected image"
+                 hidden>
+
+            <h3>Object Summary</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Object</th>
+                        <th>Count</th>
+                    </tr>
+                </thead>
+
+                <tbody id="objectTable"></tbody>
+            </table>
+
+            <h3>Confidence Scores</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Object</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+
+                <tbody id="confidenceTable"></tbody>
+            </table>
+
+            <a id="downloadBtn"
+               download="detected_output.jpg"
+               hidden>
+                Download Detected Image
+            </a>
+
+        </section>
+
+    </main>
+
+    <script src="/static/script.js?v=2"></script>
+
+</body>
+</html>
